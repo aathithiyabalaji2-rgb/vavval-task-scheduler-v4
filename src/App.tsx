@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { RouterProvider } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import AuroraBackground from '@/components/background/AuroraBackground';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -47,6 +48,7 @@ export default function App() {
                 error: { iconTheme: { primary: '#EF4444', secondary: '#0F172A' } },
               }}
             />
+            <SpeedInsights />
           </AuthProvider>
         </UIProvider>
       </QueryClientProvider>
