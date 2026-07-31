@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark" data-fx="balanced" data-theme="midnight">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#060812" />
+    <title>VAVVAL S.O · Task Scheduler — Plan Today. Achieve Tomorrow.</title>
+    <meta
+      name="description"
+      content="VAVVAL S.O Task Scheduler — a premium dark student operating system for planning tasks, assignments, exams and study hours."
+    />
+    <meta property="og:title" content="VAVVAL S.O · Task Scheduler" />
+    <meta property="og:description" content="Plan Today. Achieve Tomorrow." />
+    <meta property="og:type" content="website" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Fonts load without blocking first paint. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Apply the saved FX tier before first paint so the app never flashes
+         a heavy blurred layout on a device that cannot afford one. -->
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('vavval.prefs') || '{}');
+          if (p.fx) document.documentElement.dataset.fx = p.fx;
+          if (p.theme) {
+            document.documentElement.dataset.theme = p.theme;
+            document.documentElement.classList.toggle('dark', p.theme !== 'frost');
+            document.documentElement.classList.toggle('light', p.theme === 'frost');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      /* Painted before the JS bundle arrives — no white flash on slow links. */
+      html, body { background: #060812; }
+      #boot-splash {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        background: radial-gradient(125% 95% at 50% -12%, #1a1140 0%, #0a1024 44%, #060812 100%);
+        color: #8f9bb3; font: 500 13px/1.4 system-ui, sans-serif; letter-spacing: .08em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot-splash">VAVVAL S.O</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
